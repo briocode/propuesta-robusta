@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · Robusta Colombia — BRIO PARTNER &amp; GOSTTY</title>
+<meta name="description" content="Atención que vende, leads que no se pierden. Un sistema de atención automatizada con inteligencia artificial para los canales de Robusta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propuesta para Robusta — Atención que vende">
+<meta property="og:description" content="Un sistema de atención automatizada con IA para los canales de Robusta. Preparado por BRIO PARTNER & GOSTTY.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23D62828'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-size='20' font-weight='900' fill='%23fff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D62828;
+  --red-bright:#F2484A;
+  --ink:#15161A;
+  --ink-2:#1E2026;
+  --ink-3:#2A2C34;
+  --bg:#FFFFFF;
+  --bg-alt:#F4F3F1;
+  --paper:#FBFAF8;
+  --muted:#646A74;
+  --muted-d:#9AA0AB;
+  --line:#E4E3DF;
+  --line-d:#33353E;
+  --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Archivo',-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.68;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ---------- progress + header ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:120;transition:width .1s linear}
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s ease,padding .3s ease;
+}
+.header.scrolled{box-shadow:0 6px 30px -12px rgba(0,0,0,.18)}
+.header-in{
+  max-width:var(--maxw);margin:0 auto;padding:16px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+/* recreated Robusta logo */
+.rb-logo{display:inline-flex;align-items:flex-start;gap:.12em;line-height:1;font-size:21px}
+.rb-mark{
+  width:1.42em;height:1.42em;border-radius:50%;background:var(--red);
+  color:#fff;font-family:'Archivo Black',sans-serif;font-size:1em;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  padding-bottom:.04em;
+}
+.rb-mark span{font-size:1.18em;line-height:1}
+.rb-textwrap{display:flex;flex-direction:column;gap:.16em;padding-top:.02em}
+.rb-name{font-family:'Archivo Black',sans-serif;font-size:1.42em;color:var(--ink);letter-spacing:-.012em;line-height:.82}
+.rb-tag{font-size:.4em;font-weight:800;letter-spacing:.155em;color:var(--ink);line-height:1}
+.header-right{display:flex;align-items:center;gap:20px}
+.cobrand{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:.13em;color:var(--muted);text-transform:uppercase;
+  padding-left:20px;border-left:1px solid var(--line);
+}
+.cobrand b{color:var(--ink);font-weight:600}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;font-weight:700;font-size:14px;
+  padding:11px 20px;border-radius:40px;white-space:nowrap;
+  transition:transform .18s ease,background .18s ease;
+}
+.btn-wa:hover{transform:translateY(-2px);background:#bf2020}
+.btn-wa svg{width:16px;height:16px;fill:#fff}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+section{position:relative}
+.sec-pad{padding:clamp(72px,12vh,148px) 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.sec-idx{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--red);letter-spacing:.05em}
+.sec-kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h2.sec-title{
+  font-family:'Archivo',sans-serif;font-weight:800;
+  font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.07;letter-spacing:-.022em;
+  max-width:18ch;margin-bottom:8px;
+}
+.lead{font-size:clamp(1.05rem,1.7vw,1.22rem);color:#3A3D45;max-width:62ch;margin-bottom:14px}
+.lead.big{max-width:64ch}
+p.body{color:#3A3D45;max-width:62ch;margin-bottom:14px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in-view{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--ink);color:#fff;position:relative;overflow:hidden;
+  padding:clamp(140px,20vh,210px) 0 clamp(70px,11vh,120px);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(900px 520px at 78% 8%,rgba(214,40,40,.22),transparent 60%),
+             radial-gradient(700px 480px at 8% 96%,rgba(214,40,40,.10),transparent 62%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+.hero-in{position:relative;z-index:2}
+.hero-kicker{
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--red-bright);
+  display:flex;align-items:center;gap:12px;margin-bottom:30px;
+}
+.hero-kicker::before{content:"";width:34px;height:2px;background:var(--red-bright)}
+.hero h1{
+  font-family:'Archivo Black',sans-serif;font-weight:900;
+  font-size:clamp(2.7rem,7.6vw,5.7rem);line-height:.99;letter-spacing:-.03em;
+  margin-bottom:30px;
+}
+.hero h1 .r{color:var(--red-bright)}
+.hero-sub{
+  font-size:clamp(1.08rem,1.9vw,1.34rem);color:#C4C7CE;max-width:50ch;
+  line-height:1.55;margin-bottom:50px;
+}
+.hero-meta{
+  display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line-d);
+  max-width:740px;
+}
+.hero-meta div{
+  padding:22px 30px 22px 0;margin-right:30px;border-right:1px solid var(--line-d);
+}
+.hero-meta div:last-child{border-right:none;margin-right:0}
+.meta-l{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--muted-d);text-transform:uppercase;display:block;margin-bottom:7px}
+.meta-v{font-size:15px;font-weight:600;color:#fff}
+.hero-by{
+  margin-top:42px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+  letter-spacing:.14em;color:var(--muted-d);text-transform:uppercase;
+}
+.hero-by b{color:#fff;font-weight:600}
+.stripe{height:6px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--ink) 14px 28px)}
+
+/* hero load anim */
+.js .hero-anim{opacity:0;transform:translateY(24px)}
+.js body.loaded .hero-anim{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js body.loaded .hero-anim:nth-child(1){transition-delay:.05s}
+.js body.loaded .hero-anim:nth-child(2){transition-delay:.16s}
+.js body.loaded .hero-anim:nth-child(3){transition-delay:.27s}
+.js body.loaded .hero-anim:nth-child(4){transition-delay:.38s}
+.js body.loaded .hero-anim:nth-child(5){transition-delay:.49s}
+
+/* ---------- item lists ---------- */
+.list-label{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:30px 0 22px}
+.items{display:flex;flex-direction:column;gap:2px}
+.item{
+  display:flex;gap:18px;padding:20px 18px;border-radius:10px;
+  transition:background .2s ease,transform .2s ease;
+}
+.item:hover{background:var(--paper);transform:translateX(4px)}
+.tick{
+  flex:none;width:26px;height:26px;border-radius:7px;background:var(--red);
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3.4;fill:none}
+.item p{color:#3A3D45;font-size:1.02rem}
+.item p b{color:var(--ink);font-weight:700}
+.dotmark{flex:none;width:9px;height:9px;border-radius:2px;background:var(--red);margin-top:9px}
+
+/* highlight pull-quote */
+.pull{
+  margin:38px 0 4px;padding:26px 30px;background:var(--paper);
+  border-left:4px solid var(--red);border-radius:0 10px 10px 0;
+}
+.pull p{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.32;letter-spacing:-.01em;color:var(--ink)}
+
+/* ---------- inversion (dark) ---------- */
+.invest{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.invest::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 420px at 88% 12%,rgba(214,40,40,.16),transparent 60%);
+}
+.invest .sec-kicker{color:var(--muted-d)}
+.invest h2.sec-title{color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.card{
+  background:var(--ink-2);border:1px solid var(--line-d);border-radius:16px;
+  padding:34px 32px;position:relative;overflow:hidden;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
+.card:hover{transform:translateY(-6px);border-color:var(--red)}
+.card-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red-bright);margin-bottom:18px}
+.card-amt{font-family:'Archivo Black',sans-serif;font-size:clamp(2.5rem,5vw,3.6rem);line-height:1;letter-spacing:-.03em;color:#fff;display:flex;align-items:baseline;gap:10px}
+.card-amt .cur{font-family:'IBM Plex Mono',monospace;font-size:.34em;font-weight:500;letter-spacing:.08em;color:var(--muted-d)}
+.card-desc{margin-top:18px;color:#B7BAC2;font-size:1rem;line-height:1.6}
+.invest-notes{margin-top:30px;display:flex;flex-direction:column;gap:10px}
+.invest-notes p{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted-d);line-height:1.65;display:flex;gap:10px}
+.invest-notes p::before{content:"—";color:var(--red-bright)}
+
+/* ---------- timeline ---------- */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:36px 0 8px}
+.tstep{position:relative;padding:0 22px 0 0}
+.tstep:not(:last-child)::after{content:"";position:absolute;top:17px;left:34px;right:0;height:2px;background:var(--line)}
+.tstep:not(:last-child).in-view::after{background:linear-gradient(90deg,var(--red),var(--line))}
+.tnum{
+  width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
+  font-family:'Archivo Black',sans-serif;font-size:15px;
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:2;margin-bottom:18px;
+}
+.tstep-title{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.01em;margin-bottom:7px}
+.tstep p{font-size:.97rem;color:var(--muted);line-height:1.55}
+
+/* ---------- closing ---------- */
+.closing{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.closing::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(800px 500px at 20% 90%,rgba(214,40,40,.17),transparent 60%);
+}
+.closing .sec-kicker{color:var(--muted-d)}
+.closing h2.sec-title{color:#fff}
+.closing .body{color:#C4C7CE}
+.bigquote{
+  margin:42px 0;font-family:'Archivo Black',sans-serif;font-weight:900;
+  font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.18;letter-spacing:-.022em;
+  max-width:20ch;
+}
+.bigquote .r{color:var(--red-bright)}
+.next-label{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red-bright);margin-bottom:14px}
+.closing .next-body{color:#C4C7CE;max-width:58ch;margin-bottom:34px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:11px;background:var(--red);color:#fff;
+  font-weight:800;font-size:1.05rem;padding:18px 30px;border-radius:48px;
+  transition:transform .2s ease,background .2s ease;
+}
+.btn-cta:hover{transform:translateY(-3px);background:#e63333}
+.btn-cta svg{width:21px;height:21px;fill:#fff}
+.cta-mail{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted-d);letter-spacing:.04em}
+.cta-mail a{color:#fff;border-bottom:1px solid var(--line-d)}
+
+/* ---------- footer ---------- */
+.footer{background:#0E0F12;color:#fff;padding:60px 0 38px}
+.footer-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.brio-lock{font-family:'Archivo Black',sans-serif;font-size:1.5rem;letter-spacing:-.02em}
+.brio-lock .amp{color:var(--red-bright)}
+.brio-sub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d);margin-top:10px}
+.footer-contact{display:flex;flex-direction:column;gap:9px;font-size:14px}
+.footer-contact .fc-l{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d)}
+.footer-contact a,.footer-contact span.v{color:#fff;font-weight:600}
+.footer-bottom{
+  margin-top:46px;padding-top:24px;border-top:1px solid var(--line-d);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted-d);text-transform:uppercase;
+}
+
+/* ---------- floating wa ---------- */
+.float-wa{
+  position:fixed;right:24px;bottom:24px;z-index:110;
+  width:58px;height:58px;border-radius:50%;background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 34px -8px rgba(214,40,40,.6);
+  transition:transform .2s ease;
+}
+.float-wa:hover{transform:scale(1.08)}
+.float-wa svg{width:30px;height:30px;fill:#fff}
+.float-wa::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid var(--red);animation:pulse 2.6s infinite;
+}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+
+/* ---------- responsive ---------- */
+@media(max-width:860px){
+  body{font-size:16px}
+  .wrap,.header-in{padding-left:22px;padding-right:22px}
+  .cobrand{display:none}
+  .cards{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr;gap:0}
+  .tstep{padding:0 0 26px 24px}
+  .tstep:not(:last-child)::after{top:36px;left:17px;right:auto;bottom:0;width:2px;height:auto}
+  .hero-meta div{border-right:none;border-bottom:1px solid var(--line-d);margin-right:0;padding:16px 0;width:100%}
+  .hero-meta div:last-child{border-bottom:none}
+}
+@media(max-width:520px){
+  .header-in{padding-top:12px;padding-bottom:12px}
+  .rb-logo{font-size:17px}
+  .btn-wa span{display:none}
+  .btn-wa{padding:11px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal,.js .hero-anim{opacity:1!important;transform:none!important}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .header,.float-wa,.progress,.hero::after,.stripe{display:none!important}
+  body{font-size:11pt}
+  .hero,.invest,.closing,.footer{background:#fff!important;color:#000!important}
+  .hero h1,.invest h2.sec-title,.closing h2.sec-title,.bigquote,.card-amt,.brio-lock{color:#000!important}
+  .hero::before,.invest::before,.closing::before{display:none}
+  .hero-sub,.hero-meta .meta-v,.card-desc,.closing .body,.closing .next-body,.footer-contact a{color:#222!important}
+  .card{border:1px solid #ccc!important;background:#fff!important}
+  .hero-kicker,.card-label,.next-label,.hero h1 .r,.bigquote .r{color:var(--red)!important}
+  .js .reveal,.js .hero-anim{opacity:1!important;transform:none!important}
+  section,.card,.item,.tstep,.pull{break-inside:avoid;page-break-inside:avoid}
+  .hero{padding:30px 0}
+  .sec-pad{padding:34px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-in">
+    <div class="rb-logo" aria-label="Robusta - Calzado de Seguridad">
+      <div class="rb-mark"><span>R</span></div>
+      <div class="rb-textwrap">
+        <div class="rb-name">OBUSTA</div>
+        <div class="rb-tag">CALZADO DE SEGURIDAD</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="cobrand">Propuesta · por <b>BRIO PARTNER &amp; GOSTTY</b></div>
+      <a class="btn-wa" href="https://wa.me/573016541481?text=Hola%20BRIO%20PARTNER%2C%20vimos%20la%20propuesta%20y%20queremos%20conversar." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-kicker hero-anim">Propuesta comercial · 2026</div>
+    <h1 class="hero-anim">Atención que <span class="r">vende</span>.<br>Leads que <span class="r">no se pierden</span>.</h1>
+    <p class="hero-sub hero-anim">Un sistema de atención automatizada con inteligencia artificial para los canales de Robusta.</p>
+    <div class="hero-meta hero-anim">
+      <div><span class="meta-l">Para</span><span class="meta-v">Robusta Colombia · Grupo Nova</span></div>
+      <div><span class="meta-l">Fecha</span><span class="meta-v">19 de mayo de 2026</span></div>
+      <div><span class="meta-l">Validez</span><span class="meta-v">15 días</span></div>
+    </div>
+    <div class="hero-by hero-anim">Preparado por <b>BRIO PARTNER &amp; GOSTTY</b></div>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<!-- 01 EL RETO -->
+<section class="sec-pad" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">01</span>
+      <span class="sec-kicker">El reto</span>
+    </div>
+    <h2 class="sec-title reveal">El problema no es tu pauta. Es lo que pasa después.</h2>
+    <p class="lead reveal">Robusta invierte para generar demanda, y funciona: cada mes llegan cerca de 2.500 mensajes desde anuncios y redes. Pero la pauta solo entrega el primer paso — un mensaje. Lo que decide si esa inversión se vuelve venta es lo que pasa en los minutos siguientes.</p>
+    <p class="body reveal">Un cliente que escribe desde un anuncio y no recibe una respuesta rápida y clara, se enfría. Y cuando se enfría, no es solo una venta perdida: es dinero de publicidad que ya pagaste y se cayó al piso.</p>
+    <div class="list-label reveal">Hoy, sin un sistema, esto pasa todos los días</div>
+    <div class="items">
+      <div class="item reveal"><div class="dotmark"></div><p>Mensajes que entran a toda hora y no siempre se responden a tiempo.</p></div>
+      <div class="item reveal"><div class="dotmark"></div><p>Conversaciones regadas, sin un lugar único para ver quién es quién y en qué quedó cada cliente.</p></div>
+      <div class="item reveal"><div class="dotmark"></div><p>Leads de campañas que nadie vuelve a contactar.</p></div>
+    </div>
+    <div class="pull reveal"><p>Cada lead que se pierde tiene un precio. Este sistema existe para que dejes de pagarlo.</p></div>
+  </div>
+</section>
+
+<!-- 02 LA SOLUCION -->
+<section class="sec-pad" style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">02</span>
+      <span class="sec-kicker">La solución</span>
+    </div>
+    <h2 class="sec-title reveal">Un sistema que atiende, ordena y no deja escapar nada.</h2>
+    <p class="lead reveal">Proponemos instalar un ecosistema de atención automatizada con inteligencia artificial. En simple: un asesor digital que trabaja para Robusta las 24 horas en WhatsApp, Messenger e Instagram — más un sistema de control para que tu equipo nunca pierda el hilo.</p>
+    <div class="list-label reveal">Esto es lo que hace por Robusta</div>
+    <div class="items">
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Responde al instante</b>, todos los días, a toda hora. Ningún cliente queda esperando.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Atiende, resuelve y orienta</b> — y cuando detecta una venta real, se la entrega lista a tu equipo comercial.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Captura cada lead con su origen</b> — qué campaña, qué canal — y le hace seguimiento automático a quien no respondió.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Conoce tu catálogo</b>: responde precio y disponibilidad reales, sin inventar nada.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Le da control a tu gerencia</b>: un panel claro de cuántos leads llegan, de dónde y cuántos se cierran.</p></div>
+    </div>
+    <div class="pull reveal"><p>El agente no reemplaza a tu equipo: lo libera. Filtra el ruido y le entrega solo a los clientes que de verdad van a comprar.</p></div>
+  </div>
+</section>
+
+<!-- 03 QUE INCLUYE -->
+<section class="sec-pad" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">03</span>
+      <span class="sec-kicker">La propuesta</span>
+    </div>
+    <h2 class="sec-title reveal">Qué incluye</h2>
+    <p class="lead reveal">La implementación entrega el ecosistema completo — instalado, entrenado y funcionando:</p>
+    <div class="items">
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Canal de WhatsApp profesional:</b> conexión oficial a la WhatsApp API de Meta, con respaldo a nivel de App (App Level) para continuidad del servicio.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>El agente con IA</b>, entrenado con tu catálogo, precios, garantías y tu forma de atender.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Bandeja de control para tu equipo:</b> roles, historial por cliente y asignación de conversaciones.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Conexión con tu tienda WooCommerce:</b> pedidos e inventario sincronizados.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Flujos de conversación y plantillas</b> de mensajes listas y aprobadas.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Capacitación a tu equipo</b> para aprovecharlo desde el primer día.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVERSION -->
+<section class="sec-pad invest">
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="sec-head reveal">
+      <span class="sec-idx">$</span>
+      <span class="sec-kicker">La inversión</span>
+    </div>
+    <h2 class="sec-title reveal">Una inversión clara, en dos componentes.</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-label">Implementación · pago único</div>
+        <div class="card-amt">$4.120.000<span class="cur">COP</span></div>
+        <p class="card-desc">Crear, instalar y entrenar todo el ecosistema. Se paga 50% al iniciar y 50% al lanzar.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">Acompañamiento · mensual</div>
+        <div class="card-amt">$880.000<span class="cur">COP</span></div>
+        <p class="card-desc">Plataforma, operación, soporte, consumo de mensajería y mejora continua. Inicia el mes siguiente al lanzamiento.</p>
+      </div>
+    </div>
+    <div class="invest-notes reveal">
+      <p>La tarifa mensual es todo incluido para el volumen de operación estimado — plataforma, soporte y consumo de mensajería, sin costos ocultos.</p>
+      <p>El sistema crece contigo: más usuarios, canales o volumen se suman cuando los necesites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COMO Y CUANDO -->
+<section class="sec-pad" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">04</span>
+      <span class="sec-kicker">Cómo y cuándo</span>
+    </div>
+    <h2 class="sec-title reveal">En tres semanas, funcionando.</h2>
+    <p class="lead reveal">La puesta en marcha es ágil y ordenada. Estás operando en aproximadamente tres semanas:</p>
+    <div class="timeline">
+      <div class="tstep reveal"><div class="tnum">1</div><div class="tstep-title">Arranque</div><p>Entendemos tu operación y definimos todo el sistema.</p></div>
+      <div class="tstep reveal"><div class="tnum">2</div><div class="tstep-title">Construcción</div><p>Montamos el canal, el agente y las conexiones.</p></div>
+      <div class="tstep reveal"><div class="tnum">3</div><div class="tstep-title">Pruebas</div><p>Afinamos el sistema con casos reales.</p></div>
+      <div class="tstep reveal"><div class="tnum">4</div><div class="tstep-title">Lanzamiento</div><p>Sale en vivo, con acompañamiento cercano las primeras semanas.</p></div>
+    </div>
+    <div class="list-label reveal">Lo que te garantizamos</div>
+    <div class="items">
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Todo es tuyo.</b> El número, la cuenta de WhatsApp, los flujos y la base de datos quedan a nombre de Robusta.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Conexión 100% oficial con Meta.</b> Estable y sin riesgo de bloqueos.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Tu equipo siempre tiene el control.</b> El agente escala a una persona cuando hace falta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 LO QUE NECESITAMOS -->
+<section class="sec-pad" style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">05</span>
+      <span class="sec-kicker">Para arrancar</span>
+    </div>
+    <h2 class="sec-title reveal">Lo que necesitamos de Robusta.</h2>
+    <p class="lead reveal">Al aprobar la propuesta, iniciamos de inmediato. La implementación y las pruebas toman cerca de dos semanas; para que el sistema salga impecable, necesitamos la colaboración de Robusta en tres frentes:</p>
+    <div class="items">
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Onboarding completo de la marca.</b> Acceso a todo lo necesario para entrenar al agente: catálogo, fichas técnicas, tono de comunicación, garantías, despachos y condiciones comerciales.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>Base de datos de inventario y precios, organizada por categorías.</b> Para que el agente consulte y responda información real y exacta de tus productos.</p></div>
+      <div class="item reveal"><div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></div><p><b>De 2 a 4 sesiones con tu ingeniero o responsable técnico.</b> Para coordinar las conexiones vía webhook con tu tienda WooCommerce.</p></div>
+    </div>
+    <div class="pull reveal"><p>Entre más completa y a tiempo llegue esta información, más rápido y mejor sale el sistema en vivo.</p></div>
+  </div>
+</section>
+
+<!-- 06 LA DECISION -->
+<section class="sec-pad closing">
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="sec-head reveal">
+      <span class="sec-idx">06</span>
+      <span class="sec-kicker">La decisión</span>
+    </div>
+    <h2 class="sec-title reveal">Lo que está en juego.</h2>
+    <p class="body reveal">Una persona atendiendo sola los tres canales 24/7 es imposible — y aun intentándolo, cuesta varios salarios y no cubre noches ni fines de semana. Este sistema sí lo hace. Y si solo recupera un puñado de los leads que hoy se enfrían, se paga solo en semanas.</p>
+    <p class="bigquote reveal">La pregunta no es si Robusta puede invertir en esto. Es <span class="r">cuánto está perdiendo cada mes</span> sin hacerlo.</p>
+    <div class="next-label reveal">El siguiente paso</div>
+    <p class="next-body reveal">Con tu aprobación, en pocos días iniciamos. En un mes, Robusta tiene un canal de ventas que no descansa. Quedamos atentos para resolver cualquier punto y ajustar la propuesta a tus prioridades.</p>
+    <div class="cta-row reveal">
+      <a class="btn-cta" href="https://wa.me/573016541481?text=Hola%20BRIO%20PARTNER%2C%20revisamos%20la%20propuesta%20y%20queremos%20avanzar." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        Conversemos y avancemos
+      </a>
+      <span class="cta-mail">o escríbenos a <a href="mailto:briopartner@gmail.com?subject=Propuesta%20Robusta">briopartner@gmail.com</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brio-lock">BRIO PARTNER <span class="amp">&amp;</span> GOSTTY</div>
+        <div class="brio-sub">Estrategia digital · Automatización con IA</div>
+      </div>
+      <div class="footer-contact">
+        <div><div class="fc-l">WhatsApp</div><a href="https://wa.me/573016541481" target="_blank" rel="noopener">+57 301 654 1481</a></div>
+        <div><div class="fc-l">Correo</div><a href="mailto:briopartner@gmail.com">briopartner@gmail.com</a></div>
+        <div><div class="fc-l">Dirección</div><span class="v">Frederick · Estrategia y dirección</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Propuesta confidencial · Preparada para Robusta Colombia</span>
+      <span>Validez 15 días · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/573016541481?text=Hola%20BRIO%20PARTNER%2C%20vimos%20la%20propuesta%20y%20queremos%20conversar." target="_blank" rel="noopener" aria-label="Conversar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+(function(){
+  var d=document,de=d.documentElement;
+  de.classList.add('js');
+
+  // hero load
+  window.addEventListener('load',function(){d.body.classList.add('loaded');});
+  // fallback if load already fired
+  if(d.readyState==='complete')d.body.classList.add('loaded');
+
+  // scroll progress + header
+  var prog=d.getElementById('progress'),hdr=d.getElementById('header');
+  function onScroll(){
+    var st=window.scrollY||de.scrollTop;
+    var h=de.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(st/h*100):0)+'%';
+    hdr.classList.toggle('scrolled',st>10);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // reveal
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=d.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver'in window)){
+    els.forEach(function(el){el.classList.add('in-view');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el,i){
+      var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+      el.style.transitionDelay=Math.min(sib,6)*0.07+'s';
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
