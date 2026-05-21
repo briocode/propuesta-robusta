@@ -202,6 +202,70 @@ p.body{color:#3A3D45;max-width:62ch;margin-bottom:14px}
 .card-amt{font-family:'Archivo Black',sans-serif;font-size:clamp(2.5rem,5vw,3.6rem);line-height:1;letter-spacing:-.03em;color:#fff;display:flex;align-items:baseline;gap:10px}
 .card-amt .cur{font-family:'IBM Plex Mono',monospace;font-size:.34em;font-weight:500;letter-spacing:.08em;color:var(--muted-d)}
 .card-desc{margin-top:18px;color:#B7BAC2;font-size:1rem;line-height:1.6}
+
+/* big single implementation card */
+.big-card{
+  background:var(--ink-2);border:1px solid var(--line-d);border-radius:16px;
+  padding:42px 44px;position:relative;overflow:hidden;margin-top:10px;
+  transition:border-color .25s ease;
+}
+.big-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
+.big-card:hover{border-color:var(--red)}
+.big-card .card-label{margin-bottom:14px}
+.big-card .big-amt{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(2.8rem,6vw,4.4rem);line-height:1;letter-spacing:-.03em;color:#fff;
+  display:flex;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap;
+}
+.big-card .big-amt .cur{font-family:'IBM Plex Mono',monospace;font-size:.3em;font-weight:500;letter-spacing:.08em;color:var(--muted-d)}
+.big-card .big-desc{color:#B7BAC2;font-size:1.04rem;line-height:1.62;max-width:62ch}
+
+/* sub-section title within investment */
+.invest-sub{
+  font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.4vw,1.9rem);
+  letter-spacing:-.018em;color:#fff;margin:62px 0 8px;line-height:1.2;
+}
+.invest-sub-kick{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red-bright);margin-bottom:24px;display:block}
+.invest-sub-intro{color:#C4C7CE;font-size:1.02rem;line-height:1.6;max-width:62ch;margin-bottom:24px}
+
+/* operating costs table */
+.cost-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cost-table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  background:var(--ink-2);border:1px solid var(--line-d);border-radius:14px;overflow:hidden;
+  margin-top:6px;min-width:520px;
+}
+.cost-table th,.cost-table td{
+  padding:18px 22px;text-align:left;vertical-align:middle;
+  border-bottom:1px solid var(--line-d);font-size:.97rem;line-height:1.55;
+}
+.cost-table tr:last-child td{border-bottom:none}
+.cost-table th{
+  background:rgba(255,255,255,.025);font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);
+}
+.cost-table td{color:#D6DAE2}
+.cost-table td.concept{font-weight:700;color:#fff;width:24%}
+.cost-table td.cost{font-weight:700;color:#fff;text-align:right;font-family:'Archivo',sans-serif;white-space:nowrap;width:22%}
+.cost-table tr.total td{background:rgba(214,40,40,.06);font-size:1.02rem}
+.cost-table tr.total td.concept{color:var(--red-bright)}
+.cost-table tr.total td.cost{color:var(--red-bright);font-size:1.18rem}
+.cost-table tr.total td em{color:var(--muted-d);font-style:italic;font-weight:400;font-size:.94rem}
+
+/* explanatory pull (inside dark invest) */
+.invest-pull{
+  margin-top:30px;padding:24px 30px;background:rgba(255,255,255,.028);
+  border-left:4px solid var(--red);border-radius:0 12px 12px 0;
+}
+.invest-pull p{color:#D6DAE2;font-size:.99rem;line-height:1.68;max-width:none}
+.invest-pull p b{color:#fff;font-weight:700}
+
+/* accompaniment block */
+.accomp{margin-top:64px;padding-top:42px;border-top:1px solid var(--line-d)}
+.accomp .invest-sub{margin-top:0;margin-bottom:10px}
+.accomp p{color:#C4C7CE;font-size:1.02rem;line-height:1.7;margin-bottom:14px;max-width:62ch}
+.accomp p b{color:#fff;font-weight:600}
+.accomp p:last-child{margin-bottom:0;font-style:italic;color:#D6DAE2}
+
 .invest-notes{margin-top:30px;display:flex;flex-direction:column;gap:10px}
 .invest-notes p{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted-d);line-height:1.65;display:flex;gap:10px}
 .invest-notes p::before{content:"—";color:var(--red-bright)}
@@ -306,11 +370,16 @@ p.body{color:#3A3D45;max-width:62ch;margin-bottom:14px}
   .header,.float-wa,.progress,.hero::after,.stripe{display:none!important}
   body{font-size:11pt}
   .hero,.invest,.closing,.footer{background:#fff!important;color:#000!important}
-  .hero h1,.invest h2.sec-title,.closing h2.sec-title,.bigquote,.card-amt,.brio-lock{color:#000!important}
+  .hero h1,.invest h2.sec-title,.closing h2.sec-title,.bigquote,.card-amt,.big-amt,.brio-lock,.invest-sub{color:#000!important}
   .hero::before,.invest::before,.closing::before{display:none}
-  .hero-sub,.hero-meta .meta-v,.card-desc,.closing .body,.closing .next-body,.footer-contact a{color:#222!important}
-  .card{border:1px solid #ccc!important;background:#fff!important}
-  .hero-kicker,.card-label,.next-label,.hero h1 .r,.bigquote .r{color:var(--red)!important}
+  .hero-sub,.hero-meta .meta-v,.card-desc,.big-desc,.closing .body,.closing .next-body,.footer-contact a,.invest-sub-intro,.accomp p{color:#222!important}
+  .card,.big-card,.cost-table,.invest-pull,.accomp{border:1px solid #ccc!important;background:#fff!important}
+  .cost-table th{background:#f4f3f1!important;color:#222!important}
+  .cost-table td{color:#222!important;border-bottom-color:#e0e0e0!important}
+  .cost-table td.concept,.cost-table td.cost{color:#000!important}
+  .cost-table tr.total td{background:#fff5f5!important}
+  .cost-table tr.total td.concept,.cost-table tr.total td.cost{color:var(--red)!important}
+  .hero-kicker,.card-label,.next-label,.hero h1 .r,.bigquote .r,.invest-sub-kick{color:var(--red)!important}
   .js .reveal,.js .hero-anim{opacity:1!important;transform:none!important}
   section,.card,.item,.tstep,.pull{break-inside:avoid;page-break-inside:avoid}
   .hero{padding:30px 0}
@@ -426,22 +495,60 @@ p.body{color:#3A3D45;max-width:62ch;margin-bottom:14px}
       <span class="sec-idx">$</span>
       <span class="sec-kicker">La inversión</span>
     </div>
-    <h2 class="sec-title reveal">Una inversión clara, en dos componentes.</h2>
-    <div class="cards">
-      <div class="card reveal">
-        <div class="card-label">Implementación · pago único</div>
-        <div class="card-amt">$4.120.000<span class="cur">COP</span></div>
-        <p class="card-desc">Crear, instalar y entrenar todo el ecosistema. Se paga 50% al iniciar y 50% al lanzar.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-label">Acompañamiento · mensual</div>
-        <div class="card-amt">$880.000<span class="cur">COP</span></div>
-        <p class="card-desc">Plataforma, operación, soporte, consumo de mensajería y mejora continua. Inicia el mes siguiente al lanzamiento.</p>
-      </div>
+    <h2 class="sec-title reveal">Transparente y directa.</h2>
+    <div class="big-card reveal">
+      <div class="card-label">Implementación · pago único a BRIO PARTNER</div>
+      <div class="big-amt">$4.120.000<span class="cur">COP</span></div>
+      <p class="big-desc">Crear, instalar y entrenar todo el ecosistema, incluyendo la capacitación de la persona que operará la plataforma en Robusta. Se paga 50% al iniciar y 50% al lanzar. <b style="color:#fff">Incluye el primer mes de acompañamiento posterior al lanzamiento.</b></p>
     </div>
-    <div class="invest-notes reveal">
-      <p>La tarifa mensual es todo incluido para el volumen de operación estimado — plataforma, soporte y consumo de mensajería, sin costos ocultos.</p>
-      <p>El sistema crece contigo: más usuarios, canales o volumen se suman cuando los necesites.</p>
+
+    <span class="invest-sub-kick reveal" style="margin-top:62px;display:inline-block">Costos operativos mensuales</span>
+    <h3 class="invest-sub reveal" style="margin-top:8px">Pagados directamente por Robusta — al costo, sin intermediarios.</h3>
+    <p class="invest-sub-intro reveal">Estos son los costos de operación que Robusta paga directamente a cada plataforma. BRIO PARTNER no factura mensualidad ni gana porcentaje sobre estos rubros.</p>
+    <div class="cost-table-wrap reveal">
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Para qué sirve</th>
+            <th style="text-align:right">Costo mensual estimado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Gostty</td>
+            <td>Plataforma donde corren la bandeja, los flujos y el agente.</td>
+            <td class="cost">$180.000 COP</td>
+          </tr>
+          <tr>
+            <td class="concept">Mensajería WhatsApp · Meta</td>
+            <td>Hasta USD 36/mes — sobre 2.500 mensajes/mes en Colombia, con tarifa por mensaje de plantilla saliente (USD 0,0125–0,0144). Las conversaciones entrantes desde anuncios o iniciadas por el cliente son gratuitas.</td>
+            <td class="cost">≈ $129.000 COP</td>
+          </tr>
+          <tr>
+            <td class="concept">Tokens OpenAI</td>
+            <td>Hasta USD 15/mes — consumo de la IA que opera el agente. Casi siempre es menor.</td>
+            <td class="cost">≈ $54.000 COP</td>
+          </tr>
+          <tr class="total">
+            <td class="concept">Total estimado mensual</td>
+            <td><em>Es un tope estimado. Si el volumen real es menor, los costos también lo son.</em></td>
+            <td class="cost">≈ $363.000 COP</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="invest-pull reveal">
+      <p><b>Cómo entender los costos de mensajería:</b> WhatsApp cobra solo por mensajes de plantilla salientes (notificaciones, recordatorios, reactivación). <b>Las conversaciones iniciadas por el cliente y los leads que entran por anuncios Click-to-WhatsApp son gratuitas.</b> Por eso, sobre 2.500 mensajes/mes, el tope realista no supera los USD 36 mensuales — y casi siempre será menos.</p>
+    </div>
+
+    <div class="accomp reveal">
+      <span class="invest-sub-kick">Nuestro acompañamiento</span>
+      <h3 class="invest-sub">Estamos cuando de verdad nos necesiten.</h3>
+      <p>Una vez lanzado el sistema, <b>el primer mes va incluido en la implementación</b> y lo usamos para acompañar de cerca y capacitar a la persona que Robusta designe para operar la plataforma. La idea es que, al cabo de ese mes, tu equipo opere con autonomía.</p>
+      <p>Si más adelante necesitan apoyo puntual —ajustes, optimización, nuevos flujos, soporte específico— quedamos a disposición y se atiende como un servicio adicional según el alcance.</p>
+      <p>No queremos cobrarte una mensualidad que no necesites; queremos estar cuando de verdad nos llames.</p>
     </div>
   </div>
 </section>
